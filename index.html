@@ -324,7 +324,7 @@
       <p class="body-copy">Residual methods also produce noticeably jerkier trajectories on physical hardware at similar task performance—TD3 residual incurs 6.6&times; higher overall RMS command jerk than flow-native finetuning on <em>Clean up empty bottles from a table into a bin</em>. Because residual heads explore via independent Gaussian perturbations on top of base actions, they inject non-smooth actions into the collected data and learned policy, whereas iterative denoising in flow-native finetuning acts as a strong temporal inductive bias that naturally preserves smooth trajectories.</p>
     </div>
     </details>
-    <details class="flow-disclosure" id="sim2real">
+    <details class="flow-disclosure" id="sim2real" open>
       <summary><h3 class="subsection-title" id="sim2real-heading">Sim2real using flow-native RL</h3></summary>
       <p class="body-copy">When a task can be simulated in high fidelity, we can also use our framework for zero-shot sim2real transfer. Here, a multi-fingered robot uses a first-person camera and touch sensing to pick up an AirPod. The base flow policy<sup><a href="#ref-malik-hand" aria-label="Reference 10">10</a></sup> is trained to mimic human hand-object trajectories but struggles to pick up tiny objects. We post-train the policy with RL in the Newton simulator<sup><a href="#ref-newton" aria-label="Reference 11">11</a></sup> and find that it transfers zero-shot to the real robot.</p>
       <figure class="paper-figure">
