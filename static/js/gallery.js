@@ -76,14 +76,11 @@
     const original = originalSources.get(video);
     const previousFactor = fileSpeeds.get(video) ?? 1;
     let factor = 1, source = original;
-    if (video.hasAttribute('data-fast-playback')) {
-      for (const speedup of [8, 4, 3]) {
-        const file = original.replace(/\.mp4(?=[?#]|$)/, '-' + speedup + 'x-60fps.mp4');
-        if (rate >= speedup && !unavailable.has(file)) {
-          factor = speedup;
-          source = file;
-          break;
-        }
+    if (rate === 4) {
+      const file = original.replace(/\.mp4(?=[?#]|$)/, '-4x-60fps.mp4');
+      if (!unavailable.has(file)) {
+        factor = 4;
+        source = file;
       }
     }
     const nativeRate = rate / factor;
@@ -250,15 +247,6 @@
       loadSource: () => applySpeed(video, Number(speed.value)),
       timeScale: () => fileSpeeds.get(video) ?? 1
     }));
-    video.addEventListener('ratechange', () => {
-      const rate = video.playbackRate * (fileSpeeds.get(video) ?? 1);
-      if (i !== current || rate <= 0 || rate === Number(speed.value)) return;
-      if (![...speed.options].some(option => Number(option.value) === rate)) {
-        speed.add(new Option(rate + '×', String(rate)));
-      }
-      speed.value = String(rate);
-      setSpeed(rate);
-    });
     video.addEventListener('ended', () => {
       if (!advance.checked || i !== current) return;
       const dest = adjacent(1);

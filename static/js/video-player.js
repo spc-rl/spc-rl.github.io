@@ -10,17 +10,14 @@ function setupVideoPlayer(player, { loadSource, timeScale = () => 1, comparison 
   const seek = player.querySelector('.player-seek');
   const sound = player.querySelector('.player-sound');
   const volume = player.querySelector('.player-volume');
-  const speed = player.querySelector('.player-speed');
   const fullscreen = player.querySelector('.player-fullscreen');
   const error = player.querySelector('.player-error');
 
   const name = labelText || (comparison ? 'comparison' : 'teaser');
   controls.setAttribute('aria-label', name + ' playback');
   seek.setAttribute('aria-label', 'Seek through ' + name);
-  speed.setAttribute('aria-label', name + ' playback speed');
   error.querySelector('a').href = poster?.href || video.src;
   sound.hidden = volume.hidden = !audioControls;
-  speed.hidden = comparison; // Comparison films share the gallery speed selector.
 
   function label(button, name) {
     button.setAttribute('aria-label', name);
@@ -138,10 +135,6 @@ function setupVideoPlayer(player, { loadSource, timeScale = () => 1, comparison 
     if (requestedVolume !== null) video.volume = requestedVolume;
     syncSound();
   });
-  speed.addEventListener('change', () => {
-    video.defaultPlaybackRate = video.playbackRate = Number(speed.value);
-  });
-  video.addEventListener('ratechange', () => { speed.value = String(video.playbackRate); });
 
   const enter = player.requestFullscreen || player.webkitRequestFullscreen;
   const exit = document.exitFullscreen || document.webkitExitFullscreen;
